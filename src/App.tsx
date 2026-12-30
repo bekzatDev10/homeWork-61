@@ -4,6 +4,7 @@ import type { Country } from './interfaces'
 
 const App = () => {
     const [countries, setCountries] = useState<Country[]>([])
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null)
 
     useEffect(() => {
 
@@ -11,6 +12,7 @@ const App = () => {
 
             try {
                 const response = await fetch('https://countries.dev/countries?fields=name,alpha3Code')
+
                 const json:Country[] = await response.json();
                 setCountries(json);
 
@@ -27,13 +29,19 @@ const App = () => {
             <h1>Страны мира</h1>
             <div className="layout">
                 <div className="country-list">
-                    Список стран { countries.length }
-                    {countries.map((country: Country) => (
-                        <div  key={ country.id } className="country">{ country.name }</div>
+                    { countries.map( country => (
+                        <button
+                            key={country.alpha3Code}
+                            className="country"
+                            onClick={() => setSelectedCountry(country)}
+                        >
+                            {country.name}
+                        </button>
                     ))}
                 </div>
+
                 <div className="country-details">
-                    Выберите страну
+                    { selectedCountry ? selectedCountry.name : 'Выберите страну' }
                 </div>
             </div>
         </>
