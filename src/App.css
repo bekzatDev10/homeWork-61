@@ -1,0 +1,12 @@
+.layout {
+    display: flex;
+    gap: 20px;
+}
+
+.country-list {
+    width: 30%;
+}
+
+.country-details {
+    width: 70%;
+}
